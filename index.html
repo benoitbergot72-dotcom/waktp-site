@@ -9,12 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="WAKTP, accueil">
-      <img src="assets/logo-waktp.webp" alt="Logo WAKTP, pieuvre chrome" class="brand-logo">
+      <img src="assets/logo-pieuvre.webp" alt="" class="brand-mark">
+      <span class="brand-name">WAKTP</span>
     </a>
     <nav class="main-nav" aria-label="Navigation principale">
       <a href="#services">Prestations</a>
@@ -52,8 +53,8 @@
             </g>
             <rect width="1600" height="1000" fill="#050607" opacity=".35"/>
           </svg>
-          <video class="hero-video" id="heroVideo" muted playsinline preload="metadata" aria-hidden="true">
-            <source src="videos/montagne.mp4" type="video/mp4">
+          <video class="hero-video" id="heroVideo" muted playsinline preload="auto" poster="assets/montagne-poster.webp" aria-hidden="true">
+            <source src="videos/montagne.mp4?v=3" type="video/mp4">
           </video>
           <div class="hero-shade"></div>
           <div class="grain"></div>
@@ -177,12 +178,15 @@
   </main>
 
   <footer class="site-footer">
-    <a class="footer-brand" href="#top">WAKTP</a>
+    <a class="footer-brand" href="#top" aria-label="WAKTP, retour en haut">
+      <img src="assets/logo-pieuvre.webp" alt="" class="footer-mark">
+      <span>WAKTP</span>
+    </a>
     <span>Débarras · Nettoyage extrême · Remise en état</span>
     <a href="mailto:contact.waktp@gmail.com">Contact ↗</a>
     <small>© <span id="year"></span> WAKTP — Finistère</small>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

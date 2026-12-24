@@ -1,37 +1,34 @@
-WAKTP — PREMIÈRE VERSION DU SITE
+WAKTP — VERSION AMÉLIORÉE DU SITE
 
-CONTENU
+FICHIERS PRINCIPAUX
 - index.html : structure et textes du site
-- styles.css : identité visuelle noire / chrome et mise en page responsive
-- script.js : interactions et vidéo pilotée par le défilement
-- assets/logo-waktp.webp : logo fourni
-- videos/montagne.mp4 : emplacement de la future vidéo drone (à ajouter)
+- styles.css : identité visuelle, responsive et transitions
+- script.js : défilement synchronisé, recherche vidéo progressive et animations d'apparition
+- assets/logo-pieuvre.webp : symbole chrome détouré, utilisé à côté du nom WAKTP
+- assets/logo-waktp.webp : fichier du logo complet d'origine, conservé
+- assets/montagne-poster.webp : image d'attente de la vidéo
+- videos/montagne.mp4 : vidéo drone optimisée pour la navigation image par image
 
-AJOUTER LA VIDÉO DRONE
-1. Prépare une vidéo MP4 de paysage montagneux avec nuages en mouvement.
-2. Nomme le fichier exactement : montagne.mp4
-3. Place-le dans le dossier : videos/
-4. Recharge le site. La vidéo sera synchronisée avec le défilement : vers le bas elle avance, vers le haut elle recule.
+AMÉLIORATIONS DE CETTE VERSION
+- Le symbole pieuvre est séparé du lettrage et placé à gauche de WAKTP dans l'en-tête.
+- L'en-tête reste accessible pendant le défilement et devient légèrement opaque pour rester lisible.
+- La vidéo est réencodée en H.264 1080p avec une image-clé sur chaque image afin d'améliorer les recherches avant/arrière.
+- Le défilement est lissé et une seule recherche vidéo est lancée à la fois pour éviter l'accumulation de demandes de décodage.
+- Les contenus apparaissent progressivement à l'arrivée dans chaque section.
+- Les espacements, fonds, bordures et contrastes ont été harmonisés.
+- Les préférences de réduction des mouvements sont prises en compte.
 
-Conseils vidéo :
-- paysage horizontal 16:9 ou 16:10 ;
-- idéalement 15 à 30 secondes ;
-- mouvement lent et régulier, sans coupe ;
-- export MP4 H.264, 1080p minimum, 4K si le poids reste raisonnable ;
-- commencer et finir sur des images stables pour rendre le scrub fluide.
+MISE À JOUR SUR GITHUB
+Importer le contenu de cette archive dans le dépôt `waktp-site`, à la racine, en conservant les sous-dossiers `assets/` et `videos/`.
+Les fichiers existants portant le même chemin doivent être remplacés.
+Puis valider avec un commit, attendre la publication GitHub Pages et actualiser le site avec Ctrl + F5.
 
-OUVRIR EN LOCAL
-Double-cliquer sur index.html peut fonctionner pour l'aperçu, mais certains navigateurs bloquent la lecture vidéo locale. Pour tester proprement, lancer un petit serveur local depuis ce dossier :
-  python -m http.server 8000
-Puis ouvrir http://localhost:8000
+STRUCTURE ATTENDUE
+- index.html
+- styles.css
+- script.js
+- assets/logo-pieuvre.webp
+- assets/montagne-poster.webp
+- videos/montagne.mp4
 
-MISE EN LIGNE GITHUB PAGES
-Importer le contenu de ce dossier dans le dépôt du site, à la racine, puis activer GitHub Pages depuis Settings > Pages. Le site est statique et ne nécessite pas de serveur applicatif.
-
-À COMPLÉTER AVANT PUBLICATION
-- Ajouter la vidéo drone définitive.
-- Ajouter les mentions légales et la politique de confidentialité adaptées à l'entreprise.
-- Vérifier les textes et le périmètre exact des prestations proposées.
-- Ajouter un numéro de téléphone uniquement si tu souhaites l'afficher.
-
-Le formulaire de contact est volontairement remplacé par un lien e-mail direct vers contact.waktp@gmail.com : cela fonctionne sans service externe ni abonnement.
+Le site est statique et fonctionne sur GitHub Pages. Le contact utilise un lien e-mail direct vers contact.waktp@gmail.com.
