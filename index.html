@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <header class="site-header" id="top">
@@ -58,7 +58,7 @@
             </g>
             <rect width="1600" height="1000" fill="#050607" opacity=".35"/>
           </svg>
-          <video class="hero-video" id="heroVideo" muted playsinline preload="auto" poster="assets/montagne-poster.webp" aria-hidden="true">
+          <video class="hero-video" id="heroVideo" muted playsinline preload="metadata" poster="assets/montagne-poster.webp" aria-hidden="true">
             <source src="videos/montagne.mp4?v=3" type="video/mp4">
           </video>
           <div class="hero-shade"></div>
@@ -211,21 +211,17 @@
             <small>Finistère · Devis gratuit et sans engagement</small>
           </div>
         </div>
-        <form class="quote-form" action="https://formsubmit.co/contact.waktp@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="Nouvelle demande de devis — WAKTP">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://benoitbergot72-dotcom.github.io/waktp-site/merci.html">
-          <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <form id="quote-form" class="quote-form" action="#" method="POST" novalidate>
           <div class="form-row">
-            <label>Nom et prénom <input type="text" name="name" autocomplete="name" required></label>
-            <label>Téléphone <input type="tel" name="phone" autocomplete="tel" placeholder="Facultatif"></label>
+            <label>Nom et prénom <input type="text" name="fi-sender-fullName" autocomplete="name" required></label>
+            <label>Téléphone <input type="tel" name="fi-text-telephone" autocomplete="tel" placeholder="Facultatif"></label>
           </div>
           <div class="form-row">
-            <label>Adresse e-mail <input type="email" name="email" autocomplete="email" required></label>
-            <label>Commune du logement <input type="text" name="city" autocomplete="address-level2" required></label>
+            <label>Adresse e-mail <input type="email" name="fi-sender-email" autocomplete="email" required></label>
+            <label>Commune du logement <input type="text" name="fi-text-commune" autocomplete="address-level2" required></label>
           </div>
           <label>Prestation souhaitée
-            <select name="service" required>
+            <select id="quote-service" name="fi-select-prestation" required>
               <option value="" selected disabled>Choisir une prestation</option>
               <option>Débarras</option>
               <option>Nettoyage extrême</option>
@@ -236,11 +232,14 @@
               <option>Plusieurs prestations / Je ne sais pas</option>
             </select>
           </label>
-          <label>Votre situation <textarea name="message" rows="5" placeholder="Quelques mots sur le logement et votre besoin…" required></textarea></label>
-          <label class="consent-line"><input type="checkbox" name="contact_consent" value="Oui" required><span>J'accepte que WAKTP utilise ces informations pour répondre à ma demande. <a href="politique-confidentialite.html">Politique de confidentialité</a>.</span></label>
+          <label>Votre situation <textarea name="fi-text-message" rows="5" placeholder="Quelques mots sur le logement et votre besoin…" required></textarea></label>
+          <label class="consent-line"><input type="checkbox" name="fi-checkbox-accord" value="Oui" required><span>J'accepte que WAKTP utilise ces informations pour répondre à ma demande. <a href="politique-confidentialite.html">Politique de confidentialité</a>.</span></label>
           <p class="form-note">Évitez d'indiquer des informations personnelles sensibles dans ce premier message. Nous pourrons préciser la situation lors d'un échange.</p>
           <button class="contact-button form-submit" type="submit">Envoyer ma demande <span aria-hidden="true">↗</span></button>
-          <p class="form-legal">Formulaire transmis par un prestataire externe. L'envoi ne vaut pas acceptation d'un devis ni engagement d'intervention.</p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <a class="form-fallback" id="form-mail-fallback" href="mailto:contact.waktp@gmail.com" hidden>Préparer un e-mail avec les informations saisies ↗</a>
+          <noscript><p class="form-legal">Pour envoyer votre demande, activez JavaScript ou écrivez directement à <a href="mailto:contact.waktp@gmail.com">contact.waktp@gmail.com</a>.</p></noscript>
+          <p class="form-legal">Vos informations sont utilisées uniquement pour étudier votre demande et vous répondre. L'envoi ne vaut ni acceptation d'un devis ni engagement d'intervention.</p>
         </form>
       </div>
       <div class="contact-watermark" aria-hidden="true">WAKTP</div>
@@ -258,6 +257,7 @@
     <small>© <span id="year"></span> WAKTP — Finistère</small>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="form-config.js?v=1"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
