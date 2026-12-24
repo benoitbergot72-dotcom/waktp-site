@@ -1,34 +1,40 @@
-WAKTP — VERSION AMÉLIORÉE DU SITE
+WAKTP — VERSION 3
+
+Site statique compatible GitHub Pages.
 
 FICHIERS PRINCIPAUX
-- index.html : structure et textes du site
-- styles.css : identité visuelle, responsive et transitions
-- script.js : défilement synchronisé, recherche vidéo progressive et animations d'apparition
-- assets/logo-pieuvre.webp : symbole chrome détouré, utilisé à côté du nom WAKTP
-- assets/logo-waktp.webp : fichier du logo complet d'origine, conservé
-- assets/montagne-poster.webp : image d'attente de la vidéo
-- videos/montagne.mp4 : vidéo drone optimisée pour la navigation image par image
-
-AMÉLIORATIONS DE CETTE VERSION
-- Le symbole pieuvre est séparé du lettrage et placé à gauche de WAKTP dans l'en-tête.
-- L'en-tête reste accessible pendant le défilement et devient légèrement opaque pour rester lisible.
-- La vidéo est réencodée en H.264 1080p avec une image-clé sur chaque image afin d'améliorer les recherches avant/arrière.
-- Le défilement est lissé et une seule recherche vidéo est lancée à la fois pour éviter l'accumulation de demandes de décodage.
-- Les contenus apparaissent progressivement à l'arrivée dans chaque section.
-- Les espacements, fonds, bordures et contrastes ont été harmonisés.
-- Les préférences de réduction des mouvements sont prises en compte.
+- index.html : page d’accueil immersive avec vidéo contrôlée par le défilement.
+- styles.css / script.js : style et interactions du site.
+- videos/montagne.mp4 : vidéo drone utilisée dans l’accueil.
+- assets/ : logos et image de remplacement.
+- debarras-finistere.html : page dédiée au débarras.
+- nettoyage-extreme-finistere.html : page dédiée au nettoyage extrême.
+- syndrome-diogene-finistere.html : page dédiée aux situations liées au syndrome de Diogène.
+- nettoyage-apres-deces-finistere.html : page dédiée au nettoyage après décès.
+- merci.html : confirmation après envoi du formulaire.
+- politique-confidentialite.html : informations sur le formulaire et les données.
+- mentions-legales.html : modèle à compléter.
 
 MISE À JOUR SUR GITHUB
-Importer le contenu de cette archive dans le dépôt `waktp-site`, à la racine, en conservant les sous-dossiers `assets/` et `videos/`.
-Les fichiers existants portant le même chemin doivent être remplacés.
-Puis valider avec un commit, attendre la publication GitHub Pages et actualiser le site avec Ctrl + F5.
+1. Extraire cette archive sur l’ordinateur.
+2. Dans le dépôt waktp-site, importer tout le contenu de cette archive à la racine.
+3. Remplacer les fichiers existants lorsqu’un nom est identique.
+4. Ne pas placer le contenu dans un sous-dossier. index.html doit rester à la racine.
+5. Vérifier que videos/montagne.mp4 est bien présent.
 
-STRUCTURE ATTENDUE
-- index.html
-- styles.css
-- script.js
-- assets/logo-pieuvre.webp
-- assets/montagne-poster.webp
-- videos/montagne.mp4
+FORMULAIRE DE DEVIS
+Le formulaire utilise FormSubmit et envoie les demandes à contact.waktp@gmail.com.
+Lors du tout premier essai réel, FormSubmit envoie un e-mail d’activation à cette adresse.
+Il faut ouvrir cet e-mail et cliquer sur le lien de confirmation. Ensuite, les demandes
+seront transmises normalement. Le formulaire conserve la protection anti-robot par défaut.
 
-Le site est statique et fonctionne sur GitHub Pages. Le contact utilise un lien e-mail direct vers contact.waktp@gmail.com.
+AVANT DIFFUSION PUBLIQUE
+- Compléter dans mentions-legales.html l’adresse professionnelle et le numéro SIRET.
+- Vérifier les informations de l’entreprise et la politique de confidentialité.
+- Faire un essai du formulaire et confirmer son activation FormSubmit.
+- Vérifier la réception des demandes et la page merci.html.
+
+À NOTER
+Aucune galerie avant/après ni aucun avis client fictif n’a été ajouté.
+La phrase « Redonner de la clarté aux lieux, et du souffle à ceux qui les habitent. »
+est conservée sur la page d’accueil.

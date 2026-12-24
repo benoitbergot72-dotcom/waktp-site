@@ -136,6 +136,7 @@
     '.section-heading', '.service-card',
     '.approach .section-kicker', '.approach-content h2', '.approach-content > p', '.principles > div',
     '.territory-copy > *', '.territory-art',
+    '.faq-heading > *', '.faq-item',
     '.contact > .section-kicker', '.contact-layout > *'
   ];
   const revealItems = document.querySelectorAll(revealSelectors.join(','));
@@ -158,6 +159,14 @@
       revealObserver.observe(item);
     });
   }
+
+  // Préselectionne la prestation lorsque le visiteur arrive depuis certaines cartes.
+  const serviceSelect = document.querySelector('select[name="Prestation"]');
+  document.querySelectorAll('.service-card[data-service]').forEach(card => {
+    card.addEventListener('click', () => {
+      if (serviceSelect) serviceSelect.value = card.dataset.service;
+    });
+  });
 
   if (menuToggle && nav) {
     menuToggle.addEventListener('click', () => {
