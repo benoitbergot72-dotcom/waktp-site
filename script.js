@@ -161,12 +161,152 @@
   }
 
   // Préselectionne la prestation lorsque le visiteur arrive depuis certaines cartes.
-  const serviceSelect = document.querySelector('select[name="Prestation"]');
+  const serviceSelect = document.querySelector('#quote-service');
   document.querySelectorAll('.service-card[data-service]').forEach(card => {
     card.addEventListener('click', () => {
       if (serviceSelect) serviceSelect.value = card.dataset.service;
     });
   });
+
+
+  // Formulaire de devis WAKTP — envoi AJAX vers Forminit.
+  // Le Form ID public est défini dans form-config.js (aucune clé secrète côté navigateur).
+  const quoteForm = document.getElementById('quote-form');
+
+  if (quoteForm) {
+    const quoteButton = quoteForm.querySelector('.form-submit');
+    const quoteStatus = document.getElementById('form-status');
+    const emailFallback = document.getElementById('form-mail-fallback');
+    const originalButtonHTML = quoteButton ? quoteButton.innerHTML : '';
+    const formId = String(window.WAKTP_CONFIG && window.WAKTP_CONFIG.forminitFormId || '').trim();
+
+    function showQuoteStatus(message, state) {
+      if (!quoteStatus) return;
+      quoteStatus.textContent = message;
+      quoteStatus.dataset.state = state || 'info';
+      quoteStatus.classList.add('is-visible');
+    }
+
+    function prepareEmailFallback() {
+      if (!emailFallback) return;
+      const fields = [
+        ['Nom et prénom', 'fi-sender-fullName'],
+        ['E-mail', 'fi-sender-email'],
+        ['Téléphone', 'fi-text-telephone'],
+        ['Commune', 'fi-text-commune'],
+        ['Prestation', 'fi-select-prestation'],
+        ['Situation', 'fi-text-message']
+      ];
+      const lines = fields.map(([label, name]) => {
+        const field = quoteForm.elements.namedItem(name);
+        const value = field ? String(field.value || '').trim() : '';
+        return label + ' : ' + (value || 'Non renseigné');
+      });
+      lines.push('', 'Accord de contact : ' +
+        (quoteForm.querySelector('[name="fi-checkbox-accord"]')?.checked ? 'Oui' : 'Non'));
+      const subject = 'Demande de devis WAKTP';
+      emailFallback.href =
+        'mailto:contact.waktp@gmail.com?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      emailFallback.hidden = false;
+    }
+
+    if (formId) {
+      quoteForm.action = 'https://forminit.com/f/' + encodeURIComponent(formId);
+    }
+
+    quoteForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!quoteForm.reportValidity()) return;
+
+      if (!formId) {
+        prepareEmailFallback();
+        showQuoteStatus(
+          'Le formulaire est en cours de configuration. Votre message n’a pas été envoyé par le formulaire. Vous pouvez utiliser le lien e-mail ci-dessous.',
+          'error'
+        );
+        return;
+      }
+
+      if (!window.Forminit) {
+        prepareEmailFallback();
+        showQuoteStatus(
+          'Le service de formulaire ne se charge pas correctement. Vos réponses sont conservées. Vous pouvez les transmettre directement par e-mail.',
+          'error'
+        );
+        return;
+      }
+
+      if (quoteButton) {
+        quoteButton.disabled = true;
+        quoteButton.textContent = 'Envoi en cours…';
+      }
+      if (emailFallback) emailFallback.hidden = true;
+      showQuoteStatus('Transmission sécurisée de votre demande en cours…', 'loading');
+
+      let timeoutId;
+      let timedOut = false;
+
+      try {
+        const forminit = new window.Forminit();
+        const submission = forminit.submit(formId, new FormData(quoteForm));
+        const timeout = new Promise((_, reject) => {
+          timeoutId = window.setTimeout(() => {
+            timedOut = true;
+            reject(new Error('WAKTP_TIMEOUT'));
+          }, 30000);
+        });
+
+        const result = await Promise.race([submission, timeout]);
+        window.clearTimeout(timeoutId);
+
+        if (result && result.error) {
+          const err = result.error;
+          const code = Number(err.code || err.status || 0);
+          let message = 'Votre demande n’a pas pu être confirmée. Vos réponses sont conservées. Vous pouvez réessayer ou nous écrire directement.';
+          if (code === 429) {
+            message = 'Un envoi vient d’être effectué depuis cette connexion. Patientez quelques secondes avant de réessayer.';
+          } else if (code === 404) {
+            message = 'Le formulaire n’a pas été retrouvé. WAKTP doit vérifier sa configuration.';
+          } else if (code === 403) {
+            message = 'Le formulaire est momentanément désactivé. Merci de nous contacter directement par e-mail.';
+          } else if (err.message && code === 400) {
+            message = 'Certaines informations semblent manquer ou être incorrectes. Vérifiez les champs signalés puis réessayez.';
+          }
+          throw new Error(message);
+        }
+
+        if (!result || !result.data) {
+          throw new Error('Le service n’a pas confirmé la réception de votre demande.');
+        }
+
+        window.location.assign('merci.html');
+      } catch (error) {
+        if (timeoutId) window.clearTimeout(timeoutId);
+        prepareEmailFallback();
+
+        if (timedOut || (error && error.message === 'WAKTP_TIMEOUT')) {
+          showQuoteStatus(
+            'Le service met trop de temps à confirmer la réception. Vos réponses restent dans le formulaire. Pour éviter un doublon, contactez-nous par e-mail avant de renvoyer la demande.',
+            'error'
+          );
+        } else {
+          showQuoteStatus(
+            error && error.message
+              ? error.message
+              : 'Une erreur de connexion empêche de confirmer l’envoi. Vos réponses sont conservées. Réessayez ou contactez-nous par e-mail.',
+            'error'
+          );
+        }
+
+        if (quoteButton) {
+          quoteButton.disabled = false;
+          quoteButton.innerHTML = originalButtonHTML;
+        }
+      }
+    });
+  }
 
   if (menuToggle && nav) {
     menuToggle.addEventListener('click', () => {

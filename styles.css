@@ -465,3 +465,47 @@ section[id] {
   .service-page-main{padding-top:48px;}
   .service-page-cta{padding:36px 24px;}
 }
+
+
+/* Formulaire WAKTP — retours d'envoi accessibles */
+.form-status {
+  display: none;
+  margin: 0;
+  padding: 14px 15px;
+  border: 1px solid rgba(24, 30, 31, .18);
+  color: #303839;
+  background: rgba(255,255,255,.55);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.form-status.is-visible { display: block; }
+.form-status[data-state="loading"] {
+  border-color: rgba(30, 63, 74, .22);
+  background: rgba(220, 232, 235, .72);
+}
+.form-status[data-state="error"] {
+  border-color: rgba(130, 73, 52, .28);
+  background: rgba(249, 235, 228, .78);
+  color: #653a2d;
+}
+.form-fallback {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  color: #202627;
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-color: #7d8586;
+  text-underline-offset: 4px;
+  line-height: 1.6;
+}
+.form-fallback[hidden] { display: none; }
+.form-submit:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+.form-status:focus-visible,
+.form-fallback:focus-visible {
+  outline: 2px solid #293334;
+  outline-offset: 4px;
+}
