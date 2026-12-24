@@ -1,6 +1,154 @@
+
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090a">
-  <link rel="icon" href="assets/logo-pieuvre.webp" type="image/webp"><title>Demande envoyée | WAKTP</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=4"></head>
-<body class="service-page-body"><header class="site-header service-page-header"><a class="brand" href="index.html#top"><img src="assets/logo-pieuvre.webp" alt="" class="brand-mark"><span class="brand-name">WAKTP</span></a><a class="nav-cta" href="index.html#top">Retour à l'accueil ↗</a></header>
-<main class="thanks-wrap"><div class="thanks-card"><div class="section-kicker">WAKTP — FINISTÈRE</div><h1>Merci pour<br><em>votre message.</em></h1><p>Votre demande a été transmise. WAKTP reviendra vers vous pour échanger sur votre besoin et les possibilités d’intervention.</p><a class="contact-button" href="index.html">Retourner sur le site <span aria-hidden="true">↗</span></a></div></main>
-<footer class="site-footer"><a class="footer-brand" href="index.html">WAKTP</a><span>Redonner de la clarté aux lieux, et du souffle à ceux qui les habitent.</span><small>© <span id="year"></span> WAKTP — Finistère</small></footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script></body></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="robots" content="noindex,follow">
+  <link rel="icon" href="assets/logo-pieuvre.webp" type="image/webp">
+  <title>Demande envoyée | WAKTP</title>
+  <meta name="description" content="Votre demande a bien été transmise à WAKTP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+
+  <style>
+    .thanks-page{min-height:calc(100vh - 118px);display:flex;flex-direction:column}
+    .thanks-page .site-header{position:relative;background:rgba(8,9,10,.88);border-bottom:1px solid rgba(255,255,255,.10)}
+    .thanks-wrap{width:100%;max-width:980px;flex:1;display:flex;align-items:center;padding-top:clamp(54px,8vw,100px);padding-bottom:clamp(54px,8vw,100px)}
+    .thanks-card{width:100%;position:relative;overflow:hidden;padding:clamp(28px,6vw,72px);border:1px solid rgba(255,255,255,.14);background:radial-gradient(ellipse at 86% 0%,rgba(190,198,200,.10),transparent 38%),linear-gradient(145deg,#131819,#090b0c)}
+    .thanks-card:after{content:"W";position:absolute;right:-.02em;bottom:-.48em;font-family:var(--sans);font-size:clamp(180px,30vw,360px);font-weight:700;letter-spacing:-.12em;line-height:1;color:rgba(255,255,255,.025);pointer-events:none}
+    .thanks-content{position:relative;z-index:1;max-width:720px}
+    .thanks-status{width:54px;height:54px;display:grid;place-items:center;margin-bottom:30px;border:1px solid rgba(197,200,201,.42);border-radius:50%;color:#d8dddd}
+    .thanks-status svg{width:25px;height:25px}
+    .thanks-card .section-kicker{color:#c3c8c9}
+    .thanks-card h1{max-width:680px;margin:22px 0 24px;font-size:clamp(46px,7vw,82px);line-height:1.02;letter-spacing:-.07em;font-weight:500}
+    .thanks-card h1 em{font-family:var(--serif);font-weight:500;color:#c5c9ca;letter-spacing:-.055em}
+    .thanks-intro{max-width:600px;margin:0;color:#b8bec0;font-size:15px;line-height:1.9}
+    .thanks-next{margin:48px 0 0;padding-top:28px;border-top:1px solid rgba(255,255,255,.13)}
+    .thanks-next-title{margin:0 0 24px;color:#e8eae9;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+    .thanks-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+    .thanks-step{padding-top:15px;border-top:1px solid rgba(255,255,255,.20)}
+    .thanks-step-number{display:block;margin-bottom:12px;color:#8f989a;font-size:10px;letter-spacing:.16em}
+    .thanks-step h2{margin:0 0 7px;color:#f0f1ef;font-size:15px;font-weight:500;letter-spacing:-.02em}
+    .thanks-step p{margin:0;color:#a6adaf;font-size:12px;line-height:1.75}
+    .thanks-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:40px}
+    .thanks-home{min-width:240px}
+    .thanks-email{color:#b9c0c1;font-size:12px;border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:4px}
+    .thanks-email:hover{color:#fff;border-color:#fff}
+    .thanks-footer{flex-wrap:wrap}
+    @media(max-width:650px){
+      .thanks-page .site-header{height:72px}
+      .thanks-wrap{padding-top:38px;padding-bottom:48px}
+      .thanks-card{padding:30px 23px}
+      .thanks-status{width:48px;height:48px;margin-bottom:25px}
+      .thanks-next{margin-top:36px;padding-top:24px}
+      .thanks-steps{grid-template-columns:1fr;gap:18px}
+      .thanks-step{display:grid;grid-template-columns:34px 1fr;column-gap:10px;padding-top:13px}
+      .thanks-step-number{grid-row:span 2;margin:2px 0 0}
+      .thanks-step h2{margin-bottom:4px}
+      .thanks-actions{align-items:flex-start;flex-direction:column;gap:18px;margin-top:32px}
+      .thanks-home{width:100%}
+      .thanks-footer{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+
+<body class="service-page-body thanks-page">
+
+  <header class="site-header service-page-header">
+    <a class="brand" href="index.html#top" aria-label="WAKTP, accueil">
+      <img src="assets/logo-pieuvre.webp" alt="" class="brand-mark">
+      <span class="brand-name">WAKTP</span>
+    </a>
+    <a class="nav-cta" href="index.html#top">
+      Retour à l'accueil <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main class="thanks-wrap">
+    <section class="thanks-card" aria-labelledby="thanks-title">
+      <div class="thanks-content">
+
+        <div class="thanks-status" role="img" aria-label="Confirmation">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m5 12.5 4.4 4.2L19 7"
+              stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="section-kicker">WAKTP — FINISTÈRE</div>
+
+        <h1 id="thanks-title">
+          Votre demande a bien été <em>envoyée.</em>
+        </h1>
+
+        <p class="thanks-intro">
+          Merci d'avoir pris le temps de nous présenter votre situation.
+          Votre message a été transmis à WAKTP. Nous allons en prendre
+          connaissance et revenir vers vous pour échanger sur votre besoin
+          et les possibilités d'intervention.
+        </p>
+
+        <div class="thanks-next">
+          <p class="thanks-next-title">Et maintenant ?</p>
+
+          <div class="thanks-steps">
+
+            <article class="thanks-step">
+              <span class="thanks-step-number">01</span>
+              <h2>Nous étudions votre demande</h2>
+              <p>Les premières informations nous permettent de mieux comprendre votre besoin.</p>
+            </article>
+
+            <article class="thanks-step">
+              <span class="thanks-step-number">02</span>
+              <h2>Nous échangeons ensemble</h2>
+              <p>Nous reprenons contact pour préciser la situation et les modalités éventuelles.</p>
+            </article>
+
+            <article class="thanks-step">
+              <span class="thanks-step-number">03</span>
+              <h2>Nous préparons votre devis</h2>
+              <p>Une proposition adaptée vous est présentée, gratuitement et sans engagement.</p>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="thanks-actions">
+          <a class="contact-button thanks-home" href="index.html#top">
+            Retour à l'accueil <span aria-hidden="true">↗</span>
+          </a>
+
+          <a class="thanks-email" href="mailto:contact.waktp@gmail.com">
+            Ajouter une précision par e-mail
+          </a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer thanks-footer">
+    <a class="footer-brand" href="index.html#top">
+      <img src="assets/logo-pieuvre.webp" alt="" class="footer-mark">
+      <span>WAKTP</span>
+    </a>
+
+    <span>
+      Redonner de la clarté aux lieux, et du souffle à ceux qui les habitent.
+    </span>
+
+    <small>© <span id="year"></span> WAKTP — Finistère</small>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
